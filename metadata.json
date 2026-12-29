@@ -1,0 +1,6 @@
+{
+  "name": "OUSSA CAR",
+  "description": "Location de voitures de luxe, SUV et économiques au Maroc avec réservation directe par WhatsApp, kilométrage illimité et livraison disponible.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
