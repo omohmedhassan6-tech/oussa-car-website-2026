@@ -184,24 +184,32 @@ test('agency contact details match requested WhatsApp and Instagram', () => {
   );
 });
 
-test('motorcycles catalog includes all 5 requested models and builds valid WhatsApp URL', () => {
+test('motorcycles catalog includes all 5 requested models with exact prices sorted ascending and builds valid WhatsApp URL', () => {
   assert.equal(MOTORCYCLES.length, 5);
-  const expectedIds = [
-    'honda-x-adv',
-    'yamaha-tmax',
-    'yamaha-tenere-700',
-    'bmw-gs-1300',
-    'honda-africa-twin',
-  ];
-  for (const id of expectedIds) {
+  const expectedPrices: Record<string, number> = {
+    'yamaha-tenere-700': 900,
+    'honda-x-adv': 1000,
+    'yamaha-tmax': 1000,
+    'honda-africa-twin': 1500,
+    'bmw-gs-1300': 1800,
+  };
+  for (const [id, price] of Object.entries(expectedPrices)) {
+    const found = MOTORCYCLES.find((m) => m.id === id);
+    assert.ok(found, `Missing motorcycle id: ${id}`);
+    assert.equal(found.priceMad, price, `Price mismatch for ${id}`);
+  }
+
+  for (let i = 1; i < MOTORCYCLES.length; i += 1) {
     assert.ok(
-      MOTORCYCLES.some((m) => m.id === id),
-      `Missing motorcycle id: ${id}`,
+      MOTORCYCLES[i - 1].priceMad <= MOTORCYCLES[i].priceMad,
+      'Motorcycles must be ordered cheapest-first',
     );
   }
 
   const msg = buildMotorcycleWhatsAppMessage({
     motorcycleName: 'BMW R 1300 GS',
+    unitPriceMad: 1800,
+    currency: 'MAD',
     pickupDate: '2026-12-29',
     returnDate: '2027-01-01',
     city: 'Marrakech',
@@ -211,6 +219,8 @@ test('motorcycles catalog includes all 5 requested models and builds valid Whats
     lang: 'fr',
   });
   assert.match(msg, /BMW R 1300 GS/);
+  assert.match(msg, /1 800 DH/);
+  assert.match(msg, /5 400 DH/);
   assert.match(msg, /3 jours/);
   const url = buildWhatsAppUrl(AGENCY_CONFIG.whatsappNumber, msg);
   assert.ok(url.startsWith('https://wa.me/212667273196?text='));

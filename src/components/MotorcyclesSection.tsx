@@ -1,35 +1,41 @@
 import { MessageCircle } from 'lucide-react';
-import type { Language } from '../config/agency';
+import type { Currency, Language } from '../config/agency';
 import { MOTORCYCLES, type Motorcycle } from '../data/motorcycles';
+import { formatMoney } from '../utils/booking';
 import { CarImage } from './CarImage';
 
 interface MotorcyclesSectionProps {
   lang: Language;
+  currency: Currency;
   onSelectMotorcycle: (moto: Motorcycle) => void;
 }
 
-export function MotorcyclesSection({ lang, onSelectMotorcycle }: MotorcyclesSectionProps) {
+export function MotorcyclesSection({
+  lang,
+  currency,
+  onSelectMotorcycle,
+}: MotorcyclesSectionProps) {
   const isAr = lang === 'ar';
 
   return (
     <section
       id="motos"
-      className="scroll-mt-20 border-t border-[#D4AF6A]/20 bg-[#0E1219] py-16 lg:py-20"
+      className="scroll-mt-20 border-t border-[#D6E1EE] bg-[#EBF2FC]/70 py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#2A313E] pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#CBD8EB] pb-8 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-medium text-[#D4AF6A] sm:text-sm">
+            <p className="text-xs font-semibold text-[#1D4ED8] sm:text-sm">
               {isAr ? 'الدراجات النارية · 5 موديلات متوفرة' : 'Motos & Maxi-Scooters · 5 modèles'}
             </p>
-            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-4xl">
+            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
               {isAr ? 'كراء الدراجات النارية' : 'Notre collection deux-roues'}
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#A1A7B3]">
+          <p className="max-w-md text-sm text-[#475569]">
             {isAr
-              ? 'تأكيد التوفر والأثمنة مباشرة عبر واتساب حسب المدة ومدينة التسليم.'
-              : 'Disponibilité et tarif personnalisé sur WhatsApp selon vos dates et votre ville.'}
+              ? 'مرتّبة من الأقل سعراً ابتداءً من 900 درهم/اليوم مع حجز مباشر عبر واتساب.'
+              : 'Classées par prix croissant dès 900 DH / jour, avec confirmation immédiate sur WhatsApp.'}
           </p>
         </div>
 
@@ -40,10 +46,11 @@ export function MotorcyclesSection({ lang, onSelectMotorcycle }: MotorcyclesSect
         >
           {MOTORCYCLES.map((moto, index) => {
             const isLead = index === 0;
+            const priceLabel = formatMoney(moto.priceMad, currency, lang);
             return (
               <article
                 key={moto.id}
-                className={`group flex flex-col overflow-hidden rounded-xl border border-[#2A313E] bg-[#141922] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D4AF6A]/45 ${
+                className={`group flex flex-col overflow-hidden rounded-xl border border-[#D6E1EE] bg-white shadow-[0_6px_24px_-10px_rgba(10,37,64,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/50 hover:shadow-[0_12px_30px_-10px_rgba(29,78,216,0.18)] ${
                   isLead ? 'col-span-2' : ''
                 }`}
               >
@@ -51,7 +58,7 @@ export function MotorcyclesSection({ lang, onSelectMotorcycle }: MotorcyclesSect
                   type="button"
                   onClick={() => onSelectMotorcycle(moto)}
                   aria-label={`${isAr ? 'طلب حجز' : 'Réserver'} ${moto.name}`}
-                  className={`relative w-full overflow-hidden bg-[#1C2330] text-start cursor-pointer ${
+                  className={`relative w-full overflow-hidden bg-[#EBF2FC] text-start cursor-pointer ${
                     isLead ? 'aspect-[16/9] sm:aspect-[21/9]' : 'aspect-[3/2]'
                   }`}
                 >
@@ -64,42 +71,45 @@ export function MotorcyclesSection({ lang, onSelectMotorcycle }: MotorcyclesSect
                 </button>
 
                 <div className="flex flex-1 flex-col p-3 sm:p-5">
-                  <div className="flex items-center justify-between gap-1.5 text-[11px] text-[#A1A7B3] sm:gap-2 sm:text-xs">
+                  <div className="flex items-center justify-between gap-1.5 text-[11px] font-medium text-[#64748B] sm:gap-2 sm:text-xs">
                     <span className="truncate">{moto.brand}</span>
-                    <span className="tabular-nums text-[#D8D4CB] whitespace-nowrap shrink-0" dir="ltr">
+                    <span className="tabular-nums font-semibold text-[#0A2540] whitespace-nowrap shrink-0" dir="ltr">
                       {moto.engine}
                     </span>
                   </div>
 
-                  <h3 className="mt-1 text-sm font-semibold leading-snug text-[#F5F2EB] sm:mt-1.5 sm:text-xl">
+                  <h3 className="mt-1 text-sm font-semibold leading-snug text-[#0A2540] sm:mt-1.5 sm:text-xl">
                     <button
                       type="button"
                       onClick={() => onSelectMotorcycle(moto)}
-                      className="text-start transition-colors hover:text-[#D4AF6A] cursor-pointer"
+                      className="text-start transition-colors hover:text-[#1D4ED8] cursor-pointer"
                     >
                       {moto.name}
                     </button>
                   </h3>
 
-                  <p className="mt-0.5 line-clamp-2 text-[11px] text-[#A1A7B3] sm:mt-1 sm:line-clamp-none sm:text-xs">
+                  <p className="mt-0.5 line-clamp-2 text-[11px] text-[#475569] sm:mt-1 sm:line-clamp-none sm:text-xs">
                     {isAr ? moto.subtitleAr : moto.subtitleFr}
                     <span aria-hidden="true"> · </span>
                     {isAr ? moto.transmissionAr : moto.transmissionFr}
                   </p>
 
                   <div
-                    className={`mt-auto flex border-t border-[#2A313E]/80 pt-3 mt-3 sm:mt-5 sm:pt-4 ${
+                    className={`mt-auto flex border-t border-[#E2E8F0] pt-3 mt-3 sm:mt-5 sm:pt-4 ${
                       isLead
                         ? 'flex-row items-end justify-between gap-3'
                         : 'flex-col items-stretch gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3'
                     }`}
                   >
                     <div className="min-w-0">
-                      <span className="block text-[10px] text-[#A1A7B3] sm:text-xs">
-                        {isAr ? 'الثمن' : 'Tarif'}
+                      <span className="block text-[10px] font-medium text-[#64748B] sm:text-xs">
+                        {isAr ? 'ابتداءً من' : 'Tarif / jour'}
                       </span>
-                      <span className="text-xs font-semibold text-[#D4AF6A] sm:text-sm">
-                        {isAr ? 'على واتساب' : 'Sur devis WhatsApp'}
+                      <span
+                        className="tabular-nums text-sm font-bold text-[#1D4ED8] sm:text-lg"
+                        dir="ltr"
+                      >
+                        {priceLabel}
                       </span>
                     </div>
 

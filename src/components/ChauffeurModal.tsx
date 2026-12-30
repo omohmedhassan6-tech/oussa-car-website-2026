@@ -68,22 +68,22 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0A2540]/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="chauffeur-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-t-2xl border border-[#D4AF6A]/30 bg-[#141922] p-6 sm:rounded-2xl"
+        className="w-full max-w-lg rounded-t-2xl border border-[#D6E1EE] bg-white p-6 shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#2A313E] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
           <div>
-            <p className="text-xs font-medium text-[#D4AF6A]">
+            <p className="text-xs font-semibold text-[#1D4ED8]">
               {isAr ? 'خدمة VIP' : 'Service VIP'}
             </p>
-            <h2 id="chauffeur-title" className="font-display text-2xl font-bold text-[#F5F2EB]">
+            <h2 id="chauffeur-title" className="font-display text-2xl font-bold text-[#0A2540]">
               {isAr ? 'حجز سائق خاص' : 'Chauffeur privé'}
             </h2>
           </div>
@@ -91,7 +91,7 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
             type="button"
             onClick={onClose}
             aria-label={isAr ? 'إغلاق' : 'Fermer'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0C0F14] text-[#D8D4CB] hover:bg-[#D4AF6A] hover:text-[#0C0F14] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F7FB] text-[#0A2540] transition-colors hover:bg-[#1D4ED8] hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -99,14 +99,14 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
 
         <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
           <div>
-            <label htmlFor="ch-model" className="mb-1 block text-xs font-medium text-[#D8D4CB]">
+            <label htmlFor="ch-model" className="mb-1 block text-xs font-semibold text-[#0A2540]">
               {isAr ? 'السيارة المطلوبة' : 'Véhicule souhaité'}
             </label>
             <select
               id="ch-model"
               value={vehicleName}
               onChange={(e) => setVehicleName(e.target.value)}
-              className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-2 text-sm text-[#F5F2EB]"
+              className="w-full rounded-lg border border-[#CBD5E1] bg-[#F4F7FB] px-3 py-2 text-sm text-[#0A2540] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
             >
               {CHAUFFEUR_MODELS.map((m) => (
                 <option key={m} value={m}>
@@ -118,7 +118,7 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="ch-date" className="mb-1 block text-xs font-medium text-[#D8D4CB]">
+              <label htmlFor="ch-date" className="mb-1 block text-xs font-semibold text-[#0A2540]">
                 {isAr ? 'التاريخ' : 'Date'}
               </label>
               <input
@@ -126,11 +126,11 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-2 text-sm text-[#F5F2EB] tabular-nums"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-[#F4F7FB] px-3 py-2 text-sm text-[#0A2540] tabular-nums focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="ch-pax" className="mb-1 block text-xs font-medium text-[#D8D4CB]">
+              <label htmlFor="ch-pax" className="mb-1 block text-xs font-semibold text-[#0A2540]">
                 {isAr ? 'عدد الركاب' : 'Passagers'}
               </label>
               <input
@@ -140,13 +140,13 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
                 max={7}
                 value={passengers}
                 onChange={(e) => setPassengers(Number(e.target.value) || 1)}
-                className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-2 text-sm text-[#F5F2EB] tabular-nums"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-[#F4F7FB] px-3 py-2 text-sm text-[#0A2540] tabular-nums focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="ch-from" className="mb-1 block text-xs font-medium text-[#D8D4CB]">
+            <label htmlFor="ch-from" className="mb-1 block text-xs font-semibold text-[#0A2540]">
               {isAr ? 'مكان الانطلاق' : 'Lieu de départ'}
             </label>
             <input
@@ -155,12 +155,12 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
               value={pickupLocation}
               onChange={(e) => setPickupLocation(e.target.value)}
               placeholder={isAr ? 'مثال: مطار مراكش' : 'Ex: Aéroport Mohammed V'}
-              className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-2 text-sm text-[#F5F2EB]"
+              className="w-full rounded-lg border border-[#CBD5E1] bg-[#F4F7FB] px-3 py-2 text-sm text-[#0A2540] placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="ch-to" className="mb-1 block text-xs font-medium text-[#D8D4CB]">
+            <label htmlFor="ch-to" className="mb-1 block text-xs font-semibold text-[#0A2540]">
               {isAr ? 'الوجهة' : 'Destination'}
             </label>
             <input
@@ -169,13 +169,13 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
               value={dropoffLocation}
               onChange={(e) => setDropoffLocation(e.target.value)}
               placeholder={isAr ? 'مثال: الفندق / وسط المدينة' : 'Ex: Hôtel, Rabat, Marrakech...'}
-              className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-2 text-sm text-[#F5F2EB]"
+              className="w-full rounded-lg border border-[#CBD5E1] bg-[#F4F7FB] px-3 py-2 text-sm text-[#0A2540] placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="ch-name" className="mb-1 block text-xs font-medium text-[#D8D4CB]">
+              <label htmlFor="ch-name" className="mb-1 block text-xs font-semibold text-[#0A2540]">
                 {isAr ? 'الاسم الكامل' : 'Nom complet'}
               </label>
               <input
@@ -183,11 +183,11 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-2 text-sm text-[#F5F2EB]"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-[#F4F7FB] px-3 py-2 text-sm text-[#0A2540] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="ch-phone" className="mb-1 block text-xs font-medium text-[#D8D4CB]">
+              <label htmlFor="ch-phone" className="mb-1 block text-xs font-semibold text-[#0A2540]">
                 {isAr ? 'رقم الهاتف' : 'Téléphone'}
               </label>
               <input
@@ -197,13 +197,13 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+212 6 XX XX XX XX"
-                className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-2 text-sm text-[#F5F2EB] tabular-nums"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-[#F4F7FB] px-3 py-2 text-sm text-[#0A2540] placeholder:text-[#94A3B8] tabular-nums focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           {error && (
-            <p className="text-xs font-medium text-rose-400" role="alert">
+            <p className="text-xs font-medium text-rose-600" role="alert">
               {error}
             </p>
           )}
@@ -221,7 +221,7 @@ export function ChauffeurModal({ open, lang, onClose }: ChauffeurModalProps) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#1FA855]/50 bg-[#1FA855]/15 px-4 py-2 text-xs font-semibold text-[#E8F8EE] hover:bg-[#1FA855] hover:text-white"
+              className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#1FA855]/50 bg-[#ECFDF3] px-4 py-2 text-xs font-semibold text-[#14532D] hover:bg-[#1FA855] hover:text-white"
             >
               <span>{isAr ? 'فتح محادثة واتساب' : 'Ouvrir WhatsApp'}</span>
               <ExternalLink className="h-3.5 w-3.5" />

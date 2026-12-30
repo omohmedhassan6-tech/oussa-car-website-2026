@@ -117,17 +117,17 @@ export function WhatsAppBookingSection({
   return (
     <section
       id="whatsapp"
-      className="scroll-mt-20 border-y border-[#D4AF6A]/20 bg-[#10141C] py-16 lg:py-20"
+      className="scroll-mt-20 border-y border-[#D6E1EE] bg-white py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#1FA855] sm:text-sm">
+          <p className="text-xs font-semibold text-[#16A34A] sm:text-sm">
             {isAr ? 'حجز سريع ومباشر عبر واتساب' : 'Réservation directe par WhatsApp'}
           </p>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-4xl">
+          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
             {isAr ? 'أكّد طلب الحجز ديالك في دقيقة' : 'Envoyez votre demande de réservation'}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#A1A7B3] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
             {isAr
               ? 'اختر السيارة والتواريخ، تحقق من الثمن الإجمالي، وأرسل تفاصيل الحجز مباشرة إلى واتساب OUSSA CAR.'
               : 'Sélectionnez le véhicule et vos dates, vérifiez l’estimation, puis transmettez la demande préremplie directement sur WhatsApp.'}
@@ -139,13 +139,13 @@ export function WhatsAppBookingSection({
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-xl border border-[#2A313E] bg-[#141922] p-6 sm:p-8 lg:col-span-7"
+            className="rounded-xl border border-[#D6E1EE] bg-[#F4F7FB] p-6 shadow-[0_6px_24px_-12px_rgba(10,37,64,0.08)] sm:p-8 lg:col-span-7"
           >
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label
                   htmlFor="wa-vehicle"
-                  className="mb-1.5 block text-xs font-medium text-[#D8D4CB]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0A2540]"
                 >
                   {isAr ? 'اختر السيارة' : 'Véhicule souhaité'}
                 </label>
@@ -156,7 +156,7 @@ export function WhatsAppBookingSection({
                     setVehicleId(e.target.value);
                     setSubmittedUrl(null);
                   }}
-                  className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3.5 py-2.5 text-sm text-[#F5F2EB] focus:border-[#D4AF6A] focus:outline-none cursor-pointer"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0A2540] focus:border-[#1D4ED8] focus:outline-none cursor-pointer"
                 >
                   {FLEET.map((v) => (
                     <option key={v.id} value={v.id}>
@@ -168,7 +168,7 @@ export function WhatsAppBookingSection({
 
               {selectedVehicle.variants && selectedVehicle.variants.length > 0 && (
                 <div className="sm:col-span-2">
-                  <span className="mb-1.5 block text-xs font-medium text-[#D8D4CB]">
+                  <span className="mb-1.5 block text-xs font-semibold text-[#0A2540]">
                     {isAr ? 'اختر النسخة / الموديل' : 'Choisissez la version'}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -185,8 +185,8 @@ export function WhatsAppBookingSection({
                           aria-pressed={active}
                           className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                             active
-                              ? 'border-[#D4AF6A] bg-[#D4AF6A]/15 text-[#D4AF6A]'
-                              : 'border-[#2A313E] bg-[#0C0F14] text-[#D8D4CB] hover:border-[#D4AF6A]/45'
+                              ? 'border-[#1D4ED8] bg-[#EBF2FC] text-[#1D4ED8]'
+                              : 'border-[#CBD5E1] bg-white text-[#475569] hover:border-[#1D4ED8]/50'
                           }`}
                         >
                           {isAr ? variant.labelAr : variant.labelFr} ·{' '}
@@ -203,7 +203,7 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="wa-pickup"
-                  className="mb-1.5 block text-xs font-medium text-[#D8D4CB]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0A2540]"
                 >
                   {isAr ? 'تاريخ الاستلام' : 'Date de départ'}
                 </label>
@@ -215,14 +215,14 @@ export function WhatsAppBookingSection({
                     setPickupDate(e.target.value);
                     setSubmittedUrl(null);
                   }}
-                  className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3.5 py-2.5 text-sm text-[#F5F2EB] tabular-nums focus:border-[#D4AF6A] focus:outline-none"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0A2540] tabular-nums focus:border-[#1D4ED8] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="wa-return"
-                  className="mb-1.5 block text-xs font-medium text-[#D8D4CB]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0A2540]"
                 >
                   {isAr ? 'تاريخ الإرجاع' : 'Date de retour'}
                 </label>
@@ -234,12 +234,12 @@ export function WhatsAppBookingSection({
                     setReturnDate(e.target.value);
                     setSubmittedUrl(null);
                   }}
-                  className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3.5 py-2.5 text-sm text-[#F5F2EB] tabular-nums focus:border-[#D4AF6A] focus:outline-none"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0A2540] tabular-nums focus:border-[#1D4ED8] focus:outline-none"
                 />
               </div>
 
               {errors.dates && (
-                <p className="sm:col-span-2 text-xs font-medium text-rose-400" role="alert">
+                <p className="sm:col-span-2 text-xs font-medium text-rose-600" role="alert">
                   {errors.dates}
                 </p>
               )}
@@ -247,7 +247,7 @@ export function WhatsAppBookingSection({
               <div className="sm:col-span-2">
                 <label
                   htmlFor="wa-city"
-                  className="mb-1.5 block text-xs font-medium text-[#D8D4CB]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0A2540]"
                 >
                   {isAr ? 'مدينة / مكان التسليم' : 'Ville ou lieu de livraison'}
                 </label>
@@ -258,7 +258,7 @@ export function WhatsAppBookingSection({
                     setCity(e.target.value);
                     setSubmittedUrl(null);
                   }}
-                  className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3.5 py-2.5 text-sm text-[#F5F2EB] focus:border-[#D4AF6A] focus:outline-none cursor-pointer"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0A2540] focus:border-[#1D4ED8] focus:outline-none cursor-pointer"
                 >
                   {cities.map((c) => (
                     <option key={c} value={c}>
@@ -267,7 +267,7 @@ export function WhatsAppBookingSection({
                   ))}
                 </select>
                 {errors.city && (
-                  <p className="mt-1 text-xs font-medium text-rose-400" role="alert">
+                  <p className="mt-1 text-xs font-medium text-rose-600" role="alert">
                     {errors.city}
                   </p>
                 )}
@@ -276,7 +276,7 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="wa-name"
-                  className="mb-1.5 block text-xs font-medium text-[#D8D4CB]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0A2540]"
                 >
                   {isAr ? 'الاسم الكامل' : 'Nom complet'}
                 </label>
@@ -290,10 +290,10 @@ export function WhatsAppBookingSection({
                     setSubmittedUrl(null);
                   }}
                   placeholder={isAr ? 'مثال: محمد أمين' : 'Ex: Youssef Benali'}
-                  className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3.5 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#727A8A] focus:border-[#D4AF6A] focus:outline-none"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0A2540] placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:outline-none"
                 />
                 {errors.fullName && (
-                  <p className="mt-1 text-xs font-medium text-rose-400" role="alert">
+                  <p className="mt-1 text-xs font-medium text-rose-600" role="alert">
                     {errors.fullName}
                   </p>
                 )}
@@ -302,7 +302,7 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="wa-phone"
-                  className="mb-1.5 block text-xs font-medium text-[#D8D4CB]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0A2540]"
                 >
                   {isAr ? 'رقم الهاتف / الواتساب' : 'Téléphone / WhatsApp'}
                 </label>
@@ -317,22 +317,22 @@ export function WhatsAppBookingSection({
                     setSubmittedUrl(null);
                   }}
                   placeholder="+212 6 XX XX XX XX"
-                  className="w-full rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3.5 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#727A8A] tabular-nums focus:border-[#D4AF6A] focus:outline-none"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0A2540] placeholder:text-[#94A3B8] tabular-nums focus:border-[#1D4ED8] focus:outline-none"
                 />
                 {errors.phone && (
-                  <p className="mt-1 text-xs font-medium text-rose-400" role="alert">
+                  <p className="mt-1 text-xs font-medium text-rose-600" role="alert">
                     {errors.phone}
                   </p>
                 )}
               </div>
 
               <div className="sm:col-span-2">
-                <label className="inline-flex items-center gap-2.5 text-sm text-[#D8D4CB] cursor-pointer">
+                <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#0A2540] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={withDriver}
                     onChange={(e) => setWithDriver(e.target.checked)}
-                    className="h-4 w-4 rounded border-[#2A313E] bg-[#0C0F14] accent-[#D4AF6A]"
+                    className="h-4 w-4 rounded border-[#CBD5E1] bg-white accent-[#1D4ED8]"
                   />
                   <span>
                     {isAr
@@ -345,7 +345,7 @@ export function WhatsAppBookingSection({
               <div className="sm:col-span-2">
                 <label
                   htmlFor="wa-notes"
-                  className="mb-1.5 block text-xs font-medium text-[#D8D4CB]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0A2540]"
                 >
                   {isAr ? 'ملاحظات إضافية (اختياري)' : 'Remarques ou heure de vol (optionnel)'}
                 </label>
@@ -359,14 +359,14 @@ export function WhatsAppBookingSection({
                       ? 'مثال: رقم الرحلة أو ساعة التوصيل...'
                       : 'Ex: Numéro de vol, siège bébé, heure de remise...'
                   }
-                  className="w-full resize-none rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3.5 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#727A8A] focus:border-[#D4AF6A] focus:outline-none"
+                  className="w-full resize-none rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0A2540] placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#2A313E] pt-5 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#D6E1EE] pt-5 sm:flex-row sm:items-center">
               <div>
-                <span className="block text-xs text-[#A1A7B3]">
+                <span className="block text-xs text-[#64748B]">
                   {days > 0
                     ? isAr
                       ? `المبلغ التقديري (${days} أيام)`
@@ -375,7 +375,7 @@ export function WhatsAppBookingSection({
                       ? 'اختر تواريخ صحيحة'
                       : 'Dates à vérifier'}
                 </span>
-                <span className="tabular-nums text-2xl font-bold text-[#D4AF6A]" dir="ltr">
+                <span className="tabular-nums text-2xl font-bold text-[#1D4ED8]" dir="ltr">
                   {formatMoney(totalMad, currency, lang)}
                 </span>
               </div>
@@ -393,10 +393,10 @@ export function WhatsAppBookingSection({
 
             {submittedUrl && (
               <div
-                className="mt-5 flex flex-col justify-between gap-3 rounded-lg border border-[#1FA855]/45 bg-[#1FA855]/10 p-4 sm:flex-row sm:items-center"
+                className="mt-5 flex flex-col justify-between gap-3 rounded-lg border border-[#1FA855]/45 bg-[#ECFDF3] p-4 sm:flex-row sm:items-center"
                 role="status"
               >
-                <p className="text-sm font-medium text-[#E8F8EE]">
+                <p className="text-sm font-medium text-[#14532D]">
                   {isAr
                     ? 'طلبك جاهز! اضغط لفتح محادثة واتساب مباشرة.'
                     : 'Votre demande est prête. Cliquez pour ouvrir la conversation WhatsApp.'}
@@ -415,27 +415,27 @@ export function WhatsAppBookingSection({
           </form>
 
           {/* Live WhatsApp Message Preview Card */}
-          <div className="flex flex-col rounded-xl border border-[#D4AF6A]/25 bg-[#141922] p-6 sm:p-8 lg:col-span-5">
-            <div className="flex items-center justify-between gap-3 border-b border-[#2A313E] pb-4">
+          <div className="flex flex-col rounded-xl border border-[#D6E1EE] bg-[#EBF2FC]/55 p-6 sm:p-8 lg:col-span-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#CBD8EB] pb-4">
               <div>
-                <h3 className="text-base font-semibold text-[#F5F2EB]">
+                <h3 className="text-base font-semibold text-[#0A2540]">
                   {isAr ? 'معاينة رسالة واتساب' : 'Aperçu du message WhatsApp'}
                 </h3>
-                <p className="mt-0.5 text-xs text-[#A1A7B3] tabular-nums" dir="ltr">
+                <p className="mt-0.5 text-xs font-medium text-[#1D4ED8] tabular-nums" dir="ltr">
                   {AGENCY_CONFIG.displayPhone}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A313E] bg-[#0C0F14] px-3 py-1.5 text-xs font-medium text-[#D8D4CB] transition-colors hover:border-[#D4AF6A] hover:text-[#D4AF6A] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2540] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8] whitespace-nowrap cursor-pointer"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#1FA855]" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-[#16A34A]" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copied ? (isAr ? 'تم النسخ' : 'Copié') : isAr ? 'نسخ' : 'Copier'}</span>
               </button>
             </div>
 
-            <pre className="mt-5 flex-1 whitespace-pre-wrap rounded-lg border border-[#2A313E] bg-[#0C0F14] p-4 font-sans text-xs leading-relaxed text-[#E8E4DC] sm:text-sm">
+            <pre className="mt-5 flex-1 whitespace-pre-wrap rounded-lg border border-[#D6E1EE] bg-white p-4 font-sans text-xs leading-relaxed text-[#0A2540] sm:text-sm">
               {message}
             </pre>
 
@@ -444,16 +444,16 @@ export function WhatsAppBookingSection({
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#1FA855]/60 bg-[#1FA855]/15 px-4 py-2.5 text-sm font-semibold text-[#E8F8EE] transition-colors hover:bg-[#1FA855] hover:text-white"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#1FA855] bg-[#1FA855] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#198E47]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{isAr ? 'تواصل مباشر عبر واتساب' : 'Contacter sur WhatsApp'}</span>
               </a>
               <a
                 href={`tel:${AGENCY_CONFIG.whatsappNumber}`}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#2A313E] px-4 py-2.5 text-sm font-medium text-[#D8D4CB] transition-colors hover:border-[#D4AF6A] hover:text-[#D4AF6A]"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-[#0A2540] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4 text-[#1D4ED8]" />
                 <span className="tabular-nums" dir="ltr">
                   {AGENCY_CONFIG.displayPhone}
                 </span>
@@ -462,7 +462,7 @@ export function WhatsAppBookingSection({
                 href={AGENCY_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#D4AF6A]/35 px-4 py-2.5 text-sm font-medium text-[#D4AF6A] transition-colors hover:bg-[#D4AF6A]/10"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#BFDBFE] bg-white px-4 py-2.5 text-sm font-semibold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8] hover:text-white"
               >
                 <Instagram className="h-4 w-4" />
                 <span dir="ltr">{AGENCY_CONFIG.instagramHandle}</span>

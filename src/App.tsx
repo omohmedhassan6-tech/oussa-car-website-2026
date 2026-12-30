@@ -40,7 +40,7 @@ export default function App() {
   const [selectedBrand, setSelectedBrand] = useState<BrandId | 'ALL'>('ALL');
   const [selectedCategory, setSelectedCategory] = useState<VehicleCategory | 'ALL'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('price-asc');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [quickDate, setQuickDate] = useState(getTodayIso());
 
@@ -49,6 +49,14 @@ export default function App() {
   const [chauffeurOpen, setChauffeurOpen] = useState(false);
   const [activePolicy, setActivePolicy] = useState<PolicyItem | null>(null);
   const [flyerOpen, setFlyerOpen] = useState(false);
+  const [showFloatingDock, setShowFloatingDock] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowFloatingDock(window.scrollY > 220);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -76,13 +84,13 @@ export default function App() {
     setSelectedBrand('ALL');
     setSelectedCategory('ALL');
     setSearchQuery('');
-    setSortBy('featured');
+    setSortBy('price-asc');
   }
 
   const isAr = lang === 'ar';
 
   return (
-    <div className="min-h-screen bg-[#0C0F14] text-[#F5F2EB]">
+    <div className="min-h-screen bg-[#F4F7FB] text-[#0A2540]">
       <Header lang={lang} onBookClick={() => scrollToId('whatsapp')} />
 
       <main>
@@ -119,6 +127,7 @@ export default function App() {
 
         <MotorcyclesSection
           lang={lang}
+          currency={currency}
           onSelectMotorcycle={(moto) => setBookingMotorcycle(moto)}
         />
 
@@ -131,14 +140,20 @@ export default function App() {
         />
       </main>
 
-      {/* Desktop floating actions docked cleanly at bottom-end to never cover left-aligned titles or prices */}
-      <div className="fixed bottom-6 end-6 z-30 hidden items-center gap-3 md:flex">
+      {/* Desktop floating actions appear cleanly once scrolled past the hero utility strip */}
+      <div
+        className={`fixed bottom-6 end-6 z-30 hidden items-center gap-3 transition-all duration-200 md:flex ${
+          showFloatingDock
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-3 opacity-0'
+        }`}
+      >
         <button
           type="button"
           onClick={() => setChauffeurOpen(true)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-[#141922]/95 px-4 py-2.5 text-xs font-semibold text-[#F5F2EB] shadow-lg backdrop-blur-md transition-colors hover:border-[#D4AF6A] hover:text-[#D4AF6A] cursor-pointer"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D6E1EE] bg-white/95 px-4 py-2.5 text-xs font-semibold text-[#0A2540] shadow-[0_8px_24px_-6px_rgba(10,37,64,0.18)] backdrop-blur-md transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8] cursor-pointer"
         >
-          <UserCheck className="h-4 w-4 text-[#D4AF6A]" />
+          <UserCheck className="h-4 w-4 text-[#1D4ED8]" />
           <span>{isAr ? 'سائق خاص' : 'Chauffeur privé'}</span>
         </button>
 
@@ -173,6 +188,7 @@ export default function App() {
       <MotorcycleModal
         motorcycle={bookingMotorcycle}
         lang={lang}
+        currency={currency}
         initialDate={quickDate}
         onClose={() => setBookingMotorcycle(null)}
       />

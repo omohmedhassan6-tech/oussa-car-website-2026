@@ -11,7 +11,7 @@ export const AGENCY_CONFIG = {
   instagramUrl: 'https://www.instagram.com/oussa_cars?avpt=MWRhcjZzOTQ3Y21ueg==',
   email: 'contact@oussacar.ma',
   officialFlyerPath: '/assets/aistudio/IMG-20261228-WA0020_a327e4a8.jpg',
-  heroImagePath: '/src/assets/images/hero_g63_morocco_1798466023901.jpg',
+  heroImagePath: '/src/assets/images/hero_g63_blue_2025_1798581469918.jpg',
   cities: [
     'Casablanca (Aéroport Mohammed V)',
     'Marrakech (Aéroport Menara)',

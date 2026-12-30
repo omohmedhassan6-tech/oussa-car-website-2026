@@ -238,6 +238,8 @@ export function buildChauffeurMessage(input: {
 
 export function buildMotorcycleWhatsAppMessage(input: {
   motorcycleName: string;
+  unitPriceMad?: number;
+  currency?: Currency;
   pickupDate: string;
   returnDate: string;
   city: string;
@@ -248,18 +250,33 @@ export function buildMotorcycleWhatsAppMessage(input: {
   lang: Language;
 }): string {
   const days = Math.max(1, calculateRentalDays(input.pickupDate, input.returnDate));
+  const currency = input.currency ?? 'MAD';
+  const hasPrice = typeof input.unitPriceMad === 'number' && input.unitPriceMad > 0;
+  const totalMad = hasPrice ? days * input.unitPriceMad! : 0;
+  const unitText = hasPrice ? formatMoney(input.unitPriceMad!, 'MAD', input.lang) : '';
+  const totalText = hasPrice ? formatMoney(totalMad, 'MAD', input.lang) : '';
+  const convertedNote =
+    hasPrice && currency !== 'MAD' ? ` (~${formatMoney(totalMad, currency, input.lang)})` : '';
 
   if (input.lang === 'ar') {
     const lines = [
       'السلام عليكم OUSSA CAR،',
-      'أرغب في الاستفسار وحجز الدراجة النارية التالية:',
+      'أرغب في حجز الدراجة النارية التالية:',
       `الدراجة: ${input.motorcycleName}`,
-      `من: ${input.pickupDate} إلى: ${input.returnDate} (${days} أيام)`,
+    ];
+    if (hasPrice) {
+      lines.push(`الثمن لليوم: ${unitText}`);
+    }
+    lines.push(`من: ${input.pickupDate} إلى: ${input.returnDate} (${days} أيام)`);
+    if (hasPrice) {
+      lines.push(`المبلغ التقديري: ${totalText}${convertedNote}`);
+    }
+    lines.push(
       `مدينة التسليم: ${input.city}`,
       input.withGear ? 'التجهيزات: مع خوذة / معدات السلامة' : 'التجهيزات: بدون تجهيزات إضافية',
       `الاسم: ${input.fullName.trim() || '—'}`,
       `الهاتف: ${input.phone.trim() || '—'}`,
-    ];
+    );
     if (input.notes?.trim()) {
       lines.push(`ملاحظات: ${input.notes.trim()}`);
     }
@@ -268,14 +285,22 @@ export function buildMotorcycleWhatsAppMessage(input: {
 
   const lines = [
     'Bonjour OUSSA CAR,',
-    'Je souhaite obtenir le tarif et réserver la moto suivante :',
+    'Je souhaite réserver la moto suivante :',
     `Moto : ${input.motorcycleName}`,
-    `Du : ${input.pickupDate} au ${input.returnDate} (${days} jour${days > 1 ? 's' : ''})`,
+  ];
+  if (hasPrice) {
+    lines.push(`Tarif / jour : ${unitText}`);
+  }
+  lines.push(`Du : ${input.pickupDate} au ${input.returnDate} (${days} jour${days > 1 ? 's' : ''})`);
+  if (hasPrice) {
+    lines.push(`Total estimé : ${totalText}${convertedNote}`);
+  }
+  lines.push(
     `Livraison : ${input.city}`,
     input.withGear ? 'Équipement : Avec casque / équipement' : 'Équipement : Sans équipement supplémentaire',
     `Nom : ${input.fullName.trim() || '—'}`,
     `Téléphone : ${input.phone.trim() || '—'}`,
-  ];
+  );
   if (input.notes?.trim()) {
     lines.push(`Remarques : ${input.notes.trim()}`);
   }
