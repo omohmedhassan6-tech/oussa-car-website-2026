@@ -93,7 +93,7 @@ export function Hero({
                 href="#flotte"
                 className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-white underline decoration-[#93C5FD]/70 underline-offset-8 transition-colors hover:text-[#93C5FD] hover:decoration-[#93C5FD] whitespace-nowrap shrink-0"
               >
-                {isAr ? 'تصفح 35 سيارة متوفرة' : 'Découvrir les 35 véhicules'}
+                {isAr ? 'تصفح 36 سيارة متوفرة' : 'Découvrir les 36 véhicules'}
               </a>
             </div>
           </div>

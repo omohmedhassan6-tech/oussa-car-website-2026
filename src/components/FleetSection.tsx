@@ -72,7 +72,7 @@ export function FleetSection({
       <div className="flex flex-col gap-5 border-b border-[#D6E1EE] pb-7">
         <div>
           <p className="text-xs font-semibold text-[#1D4ED8] sm:text-sm">
-            {isAr ? 'الأسطول المتوفر · 35 سيارة' : 'Nos véhicules disponibles · 35 modèles'}
+            {isAr ? 'الأسطول المتوفر · 36 سيارة' : 'Nos véhicules disponibles · 36 modèles'}
           </p>
           <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
             {isAr ? 'اختر سيارتك بالثمن الرسمي لليوم' : 'Tarifs de location par jour'}

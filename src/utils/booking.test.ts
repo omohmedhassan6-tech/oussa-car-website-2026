@@ -15,45 +15,46 @@ import {
   validateBookingInput,
 } from './booking';
 
-test('fleet includes all 35 requested vehicles with exact MAD rates', () => {
-  assert.equal(FLEET.length, 35);
+test('fleet includes all 36 requested vehicles with exact MAD rates', () => {
+  assert.equal(FLEET.length, 36);
 
   const expectedBase: Record<string, number> = {
     'rr-evoque-r-dynamic': 1000,
-    'rr-sport': 3000,
-    'audi-q8-sline': 2100,
+    'rr-sport': 2800,
+    'audi-q8-sline': 1800,
     'audi-q3-sline': 1300,
-    'audi-a3-sline': 1100,
+    'audi-a3-sline': 900,
     'audi-a6': 1100,
-    'audi-q3-normale': 900,
-    'mb-class-c': 2000,
+    'audi-q3-normale': 1000,
+    'mb-class-c': 1800,
     'mb-class-s': 7000,
-    'mb-class-a': 1100,
+    'mb-class-a': 1000,
     'mb-class-cla': 1300,
     'mb-a35-amg': 2700,
     'mb-c63-amg': 3100,
-    'mb-g63-amg': 11000,
-    'mb-class-e': 1800,
-    'renault-clio-5': 350,
+    'mb-g63-amg': 8000,
+    'mb-class-e': 2500,
+    'renault-clio-5': 300,
     'renault-clio-6': 400,
     'peugeot-208': 300,
     'dacia-logan': 300,
     'dacia-sandero': 300,
     'dacia-lodgy': 400,
-    'dacia-duster': 350,
+    'dacia-duster': 400,
     'vw-t-roc': 650,
-    'vw-touareg': 900,
+    'vw-tiguan': 1000,
+    'vw-touareg': 1000,
     'vw-golf-8': 800,
     'vw-golf-8-5': 900,
     'fiat-500': 300,
     'fiat-500-cabriolet': 350,
     'fiat-500-toit': 400,
-    'porsche-macan': 2000,
-    'porsche-cayenne': 4500,
-    'porsche-panamera': 6000,
+    'porsche-macan': 1800,
+    'porsche-cayenne': 3500,
+    'porsche-panamera': 5000,
     'porsche-macan-gts': 3500,
     'porsche-macan-s': 2700,
-    'porsche-macan-t': 2200,
+    'porsche-macan-t': 2000,
   };
 
   for (const [id, price] of Object.entries(expectedBase)) {
@@ -63,7 +64,7 @@ test('fleet includes all 35 requested vehicles with exact MAD rates', () => {
   }
 });
 
-test('variant prices match split rates in prompt', () => {
+test('variant prices match updated rates', () => {
   const evoque = FLEET.find((v) => v.id === 'rr-evoque-r-dynamic')!;
   assert.deepEqual(
     evoque.variants?.map((x) => x.priceMad),
@@ -74,20 +75,23 @@ test('variant prices match split rates in prompt', () => {
   const duster = FLEET.find((v) => v.id === 'dacia-duster')!;
   assert.deepEqual(
     duster.variants?.map((x) => x.priceMad),
-    [350, 450],
+    [400, 400],
   );
+  assert.equal(formatVehiclePriceDisplay(duster, 'MAD', 'fr'), '400 DH');
 
   const sandero = FLEET.find((v) => v.id === 'dacia-sandero')!;
   assert.deepEqual(
     sandero.variants?.map((x) => x.priceMad),
-    [300, 350],
+    [300, 300],
   );
+  assert.equal(formatVehiclePriceDisplay(sandero, 'MAD', 'fr'), '300 DH');
 
   const touareg = FLEET.find((v) => v.id === 'vw-touareg')!;
   assert.deepEqual(
     touareg.variants?.map((x) => x.priceMad),
-    [900, 1100],
+    [1000, 1000],
   );
+  assert.equal(formatVehiclePriceDisplay(touareg, 'MAD', 'fr'), '1 000 DH');
 });
 
 test('calculateRentalDays handles valid and invalid ranges', () => {
@@ -156,7 +160,7 @@ test('buildWhatsAppMessage and URL include vehicle, dates, total, and encoded te
   const g63 = FLEET.find((v) => v.id === 'mb-g63-amg')!;
   const msg = buildWhatsAppMessage({
     vehicle: g63,
-    unitPriceMad: 11000,
+    unitPriceMad: 8000,
     pickupDate: '2026-12-29',
     returnDate: '2026-12-31',
     city: 'Casablanca',
@@ -167,7 +171,7 @@ test('buildWhatsAppMessage and URL include vehicle, dates, total, and encoded te
     lang: 'fr',
   });
   assert.match(msg, /Mercedes Class G63 AMG/);
-  assert.match(msg, /22 000 DH/);
+  assert.match(msg, /16 000 DH/);
   assert.match(msg, /2 jours/);
   assert.match(msg, /chauffeur privé/);
 
